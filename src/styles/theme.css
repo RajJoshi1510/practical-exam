@@ -1,0 +1,14 @@
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: #111827;
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
+  --accent: #e50914;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', sans-serif;
+}

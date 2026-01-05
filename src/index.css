@@ -1,0 +1,175 @@
+:root {
+  --primary: #e50914;
+  --secondary: #221f1f;
+  --background: #000000;
+  --surface: #141414;
+  --text: #ffffff;
+  --text-muted: #a3a3a3;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1300px !important;
+  margin: 0 auto;
+}
+
+/* Glassmorphism Navbar */
+.navbar-custom {
+  background: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1rem 2rem !important;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-weight: 800 !important;
+  font-size: 1.5rem !important;
+  color: var(--primary) !important;
+  letter-spacing: -1px;
+}
+
+/* Movie Grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+/* Stunning Movie Card */
+.movie-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+
+.movie-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .movie-card-overlay {
+  opacity: 1;
+}
+
+/* Custom Buttons */
+.btn-netflix {
+  background-color: var(--primary) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 0.6rem 1.8rem !important;
+  border-radius: 4px !important;
+  border: none !important;
+  transition: transform 0.2s ease, filter 0.2s ease !important;
+}
+
+.btn-netflix:hover {
+  filter: brightness(1.2);
+  transform: scale(1.05);
+}
+
+.btn-netflix-outline {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  font-weight: 600 !important;
+  backdrop-filter: blur(10px);
+}
+
+.btn-netflix-outline:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* CINEMATIC PAGE LOADER */
+.loading-screen {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  color: var(--primary);
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.5; transform: scale(0.98); }
+}
+
+/* AUTH CARD */
+.auth-card {
+  background: var(--surface);
+  padding: 3rem;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  max-width: 450px;
+  width: 100%;
+  margin: 4rem auto;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}

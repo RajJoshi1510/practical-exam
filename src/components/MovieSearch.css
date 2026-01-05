@@ -1,0 +1,119 @@
+.search-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #111827, #020617);
+  color: white;
+  padding-bottom: 50px;
+}
+
+/* HERO */
+.search-hero {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.search-hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* SEARCH BOX */
+.search-box {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  background: #020617;
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(229, 9, 20, 0.35);
+}
+
+.search-box input {
+  flex: 1;
+  padding: 18px 25px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+}
+
+.search-box button {
+  background: linear-gradient(135deg, #e50914, #b20710);
+  border: none;
+  padding: 0 30px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* GRID */
+.section-title {
+  margin: 40px 40px 20px;
+  font-size: 1.4rem;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+  padding: 0 40px;
+}
+
+/* CARD */
+.movie-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.movie-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 15px;
+  transition: 0.4s;
+}
+
+.movie-card:hover {
+  transform: scale(1.15);
+  z-index: 10;
+}
+
+.movie-card:hover .movie-overlay {
+  opacity: 1;
+}
+
+.movie-overlay h6 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.movie-overlay span {
+  color: gold;
+  font-size: 13px;
+}
+
+/* TEXT */
+.loading-text,
+.error-text {
+  text-align: center;
+  margin: 30px;
+}
+.loading-text {
+  font-size: 1.2rem;
+}
+.error-text {
+  color: #ff4c4c;
+  font-size: 1.1rem;
+}

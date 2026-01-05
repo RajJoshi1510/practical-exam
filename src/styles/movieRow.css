@@ -1,0 +1,25 @@
+.movie-row {
+  width: 100%;
+  padding: 20px 40px;
+}
+
+.row-title {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.movie-row-list {
+  display: flex;              /* 🔥 MUST */
+  flex-direction: row;        /* 🔥 MUST */
+  gap: 16px;                  /* spacing between cards */
+  overflow-x: auto;           /* Netflix scroll */
+  padding-bottom: 10px;
+}
+
+.movie-row-list::-webkit-scrollbar {
+  display: none;
+}
+.movie-row-list {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
